@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wasserblick – Dein Angelbegleiter</title>
+    <meta name="description" content="Wasserblick: Angel-Index, Pegelstände, Wetter und Fangbuch für Angler. Finde die besten Angelspots in deiner Nähe. Für iPhone und iPad.">
+    <style>
+        :root {
+            --accent:  #00C9A7;
+            --accent2: #007AFF;
+            --bg:      #0a1628;
+            --card:    #0f2238;
+            --card2:   #132940;
+            --text:    #ffffff;
+            --muted:   #8aaabf;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ── Stars / Water particles ───────────────────────────────────── */
+        #particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: drift var(--d) ease-in-out infinite alternate;
+        }
+        @keyframes drift {
+            from { opacity: 0.05; transform: scale(0.7) translateY(0); }
+            to   { opacity: 0.25; transform: scale(1.2) translateY(-8px); }
+        }
+
+        /* ── Language switcher ─────────────────────────────────────────── */
+        .lang-switcher {
+            position: fixed;
+            top: 16px; right: 16px;
+            z-index: 1000;
+        }
+        .lang-btn {
+            background: rgba(0,201,167,0.15);
+            border: 1.5px solid var(--accent);
+            color: var(--accent);
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            backdrop-filter: blur(8px);
+            transition: background 0.2s;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .lang-btn:hover { background: rgba(0,201,167,0.3); }
+        .lang-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            background: var(--card);
+            border: 1px solid rgba(0,201,167,0.3);
+            border-radius: 14px;
+            overflow: hidden;
+            min-width: 160px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+        }
+        .lang-switcher.open .lang-dropdown { display: block; }
+        .lang-option {
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.15s;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .lang-option:hover { background: rgba(0,201,167,0.15); }
+        .lang-option.active { color: var(--accent); font-weight: 700; }
+        .lang-flag { font-size: 18px; }
+
+        /* ── Header ─────────────────────────────────────────────────────── */
+        header {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 90px 20px 70px;
+            background: linear-gradient(180deg, #001a2e 0%, #02243f 40%, var(--bg) 100%);
+        }
+        .hero-icon {
+            font-size: 80px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(0,201,167,0.6));
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50%       { transform: translateY(-14px); }
+        }
+        header h1 {
+            font-size: clamp(2.4em, 8vw, 4em);
+            font-weight: 900;
+            margin-top: 16px;
+            background: linear-gradient(135deg, #00C9A7, #007AFF, #00e5cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        header p {
+            font-size: clamp(1em, 3vw, 1.3em);
+            color: var(--muted);
+            margin-top: 12px;
+            font-weight: 300;
+        }
+        .badge {
+            display: inline-block;
+            margin-top: 24px;
+            background: linear-gradient(135deg, #00C9A7, #007AFF);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .appstore-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+            background: #fff;
+            color: #000;
+            padding: 14px 28px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(255,255,255,0.15);
+        }
+        .appstore-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,255,255,0.25); }
+        .appstore-btn svg { width: 24px; height: 24px; }
+
+        /* ── Layout ──────────────────────────────────────────────────────── */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+        .section-title {
+            font-size: 1.8em;
+            font-weight: 900;
+            color: var(--accent);
+            text-align: center;
+            margin: 50px 0 28px;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px; height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            border-radius: 2px;
+            margin: 10px auto 0;
+        }
+
+        /* ── About card ──────────────────────────────────────────────────── */
+        .about-card {
+            background: linear-gradient(135deg, var(--card), var(--card2));
+            border: 1px solid rgba(0,201,167,0.2);
+            border-radius: 20px;
+            padding: 32px;
+            text-align: center;
+            font-size: 1.05em;
+            line-height: 1.8;
+            color: #cde;
+        }
+        .about-card strong { color: var(--accent); }
+
+        /* ── Features grid ───────────────────────────────────────────────── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-top: 10px;
+        }
+        .feature-card {
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 18px;
+            padding: 24px 20px;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0,201,167,0.35);
+            box-shadow: 0 8px 30px rgba(0,201,167,0.1);
+        }
+        .feature-card:hover::before { opacity: 1; }
+        .feature-icon { font-size: 36px; margin-bottom: 12px; display: block; }
+        .feature-title { font-size: 1em; font-weight: 800; color: #fff; margin-bottom: 8px; }
+        .feature-desc { font-size: 0.88em; color: var(--muted); line-height: 1.6; }
+
+        /* ── Support card ────────────────────────────────────────────────── */
+        .support-card {
+            background: var(--card);
+            border: 1px solid rgba(0,201,167,0.2);
+            border-radius: 20px;
+            padding: 36px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .support-card p { color: var(--muted); margin-bottom: 10px; font-size: 1em; }
+        .support-card a { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 1.05em; }
+        .support-card a:hover { text-decoration: underline; }
+
+        /* ── Footer ──────────────────────────────────────────────────────── */
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 30px 20px;
+            color: #445;
+            font-size: 0.85em;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        footer a { color: #667; text-decoration: none; }
+        footer a:hover { color: #9ab; }
+        footer .sep { margin: 0 10px; }
+
+        @media (max-width: 500px) {
+            header { padding: 70px 16px 50px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .about-card, .support-card { padding: 24px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="particles"></div>
+
+<div class="lang-switcher" id="langSwitcher">
+    <button class="lang-btn" onclick="toggleLang()">
+        <span id="currentFlag">🇩🇪</span>
+        <span id="currentLang">DE</span>
+        <span>▾</span>
+    </button>
+    <div class="lang-dropdown" id="langDropdown">
+        <div class="lang-option" onclick="setLang('de')"><span class="lang-flag">🇩🇪</span> Deutsch</div>
+        <div class="lang-option" onclick="setLang('en')"><span class="lang-flag">🇬🇧</span> English</div>
+    </div>
+</div>
+
+<header>
+    <div class="hero-icon">🎣</div>
+    <h1 data-i18n="title">Wasserblick</h1>
+    <p data-i18n="subtitle">Dein smarter Angelbegleiter</p>
+    <div class="badge" data-i18n="badge">Für iPhone &amp; iPad</div>
+    <br>
+    <a href="https://apps.apple.com/app/id0000000000" target="_blank" class="appstore-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        <span data-i18n="download">Im App Store laden</span>
+    </a>
+</header>
+
+<div class="container">
+
+    <h2 class="section-title" data-i18n="about_title">Über die App</h2>
+    <div class="about-card">
+        <p data-i18n="about_text"><strong>Wasserblick</strong> kombiniert Pegelstände, Wetter und Mondphasen zu einem einzigen Angel-Index – damit du auf einen Blick siehst, ob heute ein guter Angeltag ist. Finde die besten Spots in deiner Nähe, sieh welche Fische dort vorkommen und halte jeden Fang fest.</p>
+    </div>
+
+    <h2 class="section-title" data-i18n="features_title">Features</h2>
+    <div class="features-grid" id="featuresGrid"></div>
+
+    <div class="support-card">
+        <h2 class="section-title" style="margin-top:0" data-i18n="support_title">Support &amp; Kontakt</h2>
+        <p data-i18n="support_text">Fragen, Feedback oder ein Problem?</p>
+        <p data-i18n="support_text2">Schreib uns direkt eine E-Mail:</p>
+        <br>
+        <a href="mailto:evro89@hotmail.de">evro89@hotmail.de</a>
+    </div>
+
+</div>
+
+<footer>
+    <p>
+        &copy; 2026 Wasserblick.
+        <span data-i18n="footer_rights">Alle Rechte vorbehalten.</span>
+        <span class="sep">·</span>
+        <a href="privacy.html" data-i18n="footer_privacy">Datenschutz</a>
+    </p>
+</footer>
+
+<script>
+    // Particles
+    const pEl = document.getElementById('particles');
+    for (let i = 0; i < 80; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 3 + 1;
+        p.style.cssText = `
+            width:${size}px; height:${size}px;
+            top:${Math.random()*100}%;
+            left:${Math.random()*100}%;
+            --d:${(Math.random()*4+2).toFixed(1)}s;
+            animation-delay:${(Math.random()*5).toFixed(1)}s;
+        `;
+        pEl.appendChild(p);
+    }
+
+    const LANGS = {
+        de: {
+            flag: '🇩🇪', label: 'DE',
+            title: 'Wasserblick',
+            subtitle: 'Dein smarter Angelbegleiter',
+            badge: 'Für iPhone & iPad',
+            download: 'Im App Store laden',
+            about_title: 'Über die App',
+            about_text: '<strong>Wasserblick</strong> kombiniert Pegelstände, Wetter und Mondphasen zu einem einzigen Angel-Index – damit du auf einen Blick siehst, ob heute ein guter Angeltag ist. Finde die besten Spots in deiner Nähe, sieh welche Fische dort vorkommen und halte jeden Fang fest.',
+            features_title: 'Features',
+            features: [
+                { icon: '🎯', title: 'Angel-Index', desc: 'Wetter, Mondphase und Pegelstand werden täglich zu einem Indexwert zusammengefasst. Grün heißt: heute angeln.' },
+                { icon: '📅', title: '3-Tage-Vorschau', desc: 'Plane deinen Angelausflug voraus. Die Vorschau zeigt den Angel-Score, das Wetter und die Mondphase für die nächsten drei Tage.' },
+                { icon: '🗺️', title: 'Karte & Top Spots', desc: 'Alle Pegelstationen auf einen Blick. Die Pins zeigen den aktuellen Angel-Score. Tippe einen an und sieh sofort, welche Fische dort vorkommen und wie weit es ist.' },
+                { icon: '🐟', title: 'Fischarten & Schonzeiten', desc: 'Suche nach Fischart und finde alle Gewässer in deiner Nähe. Schonzeiten werden automatisch für dein Bundesland angezeigt.' },
+                { icon: '📖', title: 'Fangbuch', desc: 'Halte jeden Fang fest: Art, Gewicht, Länge, Foto, Gewässer. Wasserblick erstellt daraus automatisch Statistiken und zeigt deine besten Monate.' },
+                { icon: '🔔', title: 'Pegel-Alarm', desc: 'Stell einen Schwellwert ein und werde benachrichtigt, sobald der Pegel ihn über- oder unterschreitet – ideal vor dem nächsten Ausflug.' },
+            ],
+            support_title: 'Support & Kontakt',
+            support_text: 'Fragen, Feedback oder ein Problem?',
+            support_text2: 'Schreib uns direkt eine E-Mail:',
+            footer_rights: 'Alle Rechte vorbehalten.',
+            footer_privacy: 'Datenschutz',
+        },
+        en: {
+            flag: '🇬🇧', label: 'EN',
+            title: 'Wasserblick',
+            subtitle: 'Your smart fishing companion',
+            badge: 'For iPhone & iPad',
+            download: 'Download on the App Store',
+            about_title: 'About the App',
+            about_text: '<strong>Wasserblick</strong> combines water levels, weather and moon phases into a single Fishing Index – so you know at a glance whether today is a great day to fish. Find the best spots near you, see which fish species are present and log every catch.',
+            features_title: 'Features',
+            features: [
+                { icon: '🎯', title: 'Fishing Index', desc: 'Weather, moon phase and water level are combined daily into a single score. Green means: go fishing today.' },
+                { icon: '📅', title: '3-Day Forecast', desc: 'Plan your fishing trip in advance. The forecast shows the fishing score, weather and moon phase for the next three days.' },
+                { icon: '🗺️', title: 'Map & Top Spots', desc: 'All water level stations at a glance. Pins show the current fishing score. Tap one to instantly see which fish species are there and how far away it is.' },
+                { icon: '🐟', title: 'Fish Species & Seasons', desc: 'Search by fish species and find all suitable waters near you. Closed seasons are shown automatically for your region.' },
+                { icon: '📖', title: 'Catch Log', desc: 'Record every catch: species, weight, length, photo, water body. Wasserblick automatically creates statistics and shows your best months.' },
+                { icon: '🔔', title: 'Level Alarm', desc: 'Set a threshold and get notified when the water level crosses it – ideal before your next trip.' },
+            ],
+            support_title: 'Support & Contact',
+            support_text: 'Questions, feedback or need help?',
+            support_text2: "We're here for you! Send us an email:",
+            footer_rights: 'All rights reserved.',
+            footer_privacy: 'Privacy Policy',
+        }
+    };
+
+    let currentLangKey = 'de';
+
+    function toggleLang() {
+        document.getElementById('langSwitcher').classList.toggle('open');
+    }
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('#langSwitcher'))
+            document.getElementById('langSwitcher').classList.remove('open');
+    });
+
+    function setLang(key) {
+        currentLangKey = key;
+        const lang = LANGS[key];
+        document.getElementById('langSwitcher').classList.remove('open');
+        document.getElementById('currentFlag').textContent = lang.flag;
+        document.getElementById('currentLang').textContent = lang.label;
+        document.documentElement.lang = key;
+        document.title = `Wasserblick – ${lang.subtitle}`;
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const k = el.getAttribute('data-i18n');
+            if (lang[k] !== undefined) el.innerHTML = lang[k];
+        });
+
+        renderFeatures(lang.features);
+
+        document.querySelectorAll('.lang-option').forEach(opt => {
+            opt.classList.toggle('active', opt.getAttribute('onclick') === `setLang('${key}')`);
+        });
+
+        localStorage.setItem('wasserblickLang', key);
+    }
+
+    function renderFeatures(features) {
+        document.getElementById('featuresGrid').innerHTML = features.map(f => `
+            <div class="feature-card">
+                <span class="feature-icon">${f.icon}</span>
+                <div class="feature-title">${f.title}</div>
+                <div class="feature-desc">${f.desc}</div>
+            </div>
+        `).join('');
+    }
+
+    const savedLang = localStorage.getItem('wasserblickLang') || 'de';
+    setLang(savedLang);
+</script>
+
+</body>
+</html>

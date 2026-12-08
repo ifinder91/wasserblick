@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wasserblick – Datenschutzerklärung</title>
+    <meta name="description" content="Datenschutzerklärung für die Wasserblick App.">
+    <style>
+        :root {
+            --accent:  #00C9A7;
+            --accent2: #007AFF;
+            --bg:      #0a1628;
+            --card:    #0f2238;
+            --card2:   #132940;
+            --text:    #ffffff;
+            --muted:   #8aaabf;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ── Lang switcher ───────────────────────────────────────────────── */
+        .lang-switcher {
+            position: fixed;
+            top: 16px; right: 16px;
+            z-index: 1000;
+        }
+        .lang-btn {
+            background: rgba(0,201,167,0.15);
+            border: 1.5px solid var(--accent);
+            color: var(--accent);
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            backdrop-filter: blur(8px);
+            transition: background 0.2s;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .lang-btn:hover { background: rgba(0,201,167,0.3); }
+        .lang-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            background: var(--card);
+            border: 1px solid rgba(0,201,167,0.3);
+            border-radius: 14px;
+            overflow: hidden;
+            min-width: 160px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+        }
+        .lang-switcher.open .lang-dropdown { display: block; }
+        .lang-option {
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.15s;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .lang-option:hover { background: rgba(0,201,167,0.15); }
+        .lang-option.active { color: var(--accent); font-weight: 700; }
+
+        /* ── Header ─────────────────────────────────────────────────────── */
+        header {
+            text-align: center;
+            padding: 80px 20px 50px;
+            background: linear-gradient(180deg, #001a2e 0%, #02243f 40%, var(--bg) 100%);
+        }
+        header .icon { font-size: 56px; display: block; margin-bottom: 16px; }
+        header h1 {
+            font-size: clamp(1.8em, 6vw, 2.8em);
+            font-weight: 900;
+            background: linear-gradient(135deg, #00C9A7, #007AFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        header p {
+            font-size: 0.95em;
+            color: var(--muted);
+            margin-top: 10px;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 20px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+        .back-link:hover { opacity: 0.75; }
+
+        /* ── Content ─────────────────────────────────────────────────────── */
+        .container {
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 0 20px 80px;
+        }
+
+        .section {
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 18px;
+            padding: 28px 28px 24px;
+            margin-bottom: 18px;
+        }
+        .section-num {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .section h2 {
+            font-size: 1.1em;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .section p, .section li {
+            font-size: 0.93em;
+            color: #b8d0e0;
+            line-height: 1.75;
+        }
+        .section ul, .section ol {
+            padding-left: 20px;
+            margin-top: 8px;
+        }
+        .section li { margin-bottom: 6px; }
+        .section a { color: var(--accent); text-decoration: none; }
+        .section a:hover { text-decoration: underline; }
+        .highlight {
+            background: rgba(0,201,167,0.08);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 10px 10px 0;
+            padding: 12px 16px;
+            margin-top: 12px;
+            font-size: 0.9em;
+            color: #cde;
+        }
+
+        /* ── Lang: hide/show blocks ──────────────────────────────────────── */
+        [data-lang="en"] { display: none; }
+        body.lang-en [data-lang="de"] { display: none; }
+        body.lang-en [data-lang="en"] { display: block; }
+        body.lang-en .back-link-de { display: none; }
+        body.lang-en .back-link-en { display: inline-flex !important; }
+        .back-link-en { display: none; }
+
+        /* ── Footer ──────────────────────────────────────────────────────── */
+        footer {
+            text-align: center;
+            padding: 28px 20px;
+            color: #445;
+            font-size: 0.85em;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        footer a { color: #667; text-decoration: none; }
+        footer a:hover { color: #9ab; }
+        footer .sep { margin: 0 10px; }
+
+        @media (max-width: 500px) {
+            .section { padding: 22px 18px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="lang-switcher" id="langSwitcher">
+    <button class="lang-btn" onclick="toggleLang()">
+        <span id="currentFlag">🇩🇪</span>
+        <span id="currentLabel">DE</span>
+        <span>▾</span>
+    </button>
+    <div class="lang-dropdown" id="langDropdown">
+        <div class="lang-option active" id="opt-de" onclick="setLang('de')">🇩🇪 Deutsch</div>
+        <div class="lang-option" id="opt-en" onclick="setLang('en')">🇬🇧 English</div>
+    </div>
+</div>
+
+<header>
+    <span class="icon">🔒</span>
+    <h1 data-lang="de">Datenschutzerklärung</h1>
+    <h1 data-lang="en">Privacy Policy</h1>
+    <p>Wasserblick App · <span id="lastUpdated"></span></p>
+    <br>
+    <a href="index.html" class="back-link back-link-de">← Zurück zur App</a>
+    <a href="index.html" class="back-link back-link-en">← Back to App</a>
+</header>
+
+<div class="container">
+
+    <!-- ══════════════════════════════════════════════════════════════
+         DEUTSCH
+    ═══════════════════════════════════════════════════════════════ -->
+    <div data-lang="de">
+
+        <div class="section">
+            <span class="section-num">01</span>
+            <h2>Verantwortlicher</h2>
+            <p>Verantwortlich für die Datenverarbeitung im Sinne der DSGVO:</p>
+            <div class="highlight">
+                Evren Agsakal<br>
+                E-Mail: <a href="mailto:evro89@hotmail.de">evro89@hotmail.de</a>
+            </div>
+        </div>
+
+        <div class="section">
+            <span class="section-num">02</span>
+            <h2>Welche Daten verarbeitet die App?</h2>
+            <p>Wasserblick verarbeitet ausschließlich folgende Datenkategorien:</p>
+            <ul>
+                <li><strong>Standortdaten</strong> – nur während der App-Nutzung (Vordergrund), um nahegelegene Pegelstationen und Spots zu zeigen. Die Koordinaten werden als Breitengrad/Längengrad an öffentliche APIs übermittelt.</li>
+                <li><strong>Fangbuch-Einträge</strong> – Fischart, Gewicht, Länge, Datum, optionales Foto und Gewässer. Diese Daten werden ausschließlich lokal auf deinem Gerät gespeichert.</li>
+                <li><strong>Favoriten &amp; Pegel-Alarme</strong> – von dir gespeicherte Pegelstationen und Schwellwerte. Ausschließlich lokal gespeichert.</li>
+                <li><strong>App-Einstellungen</strong> – z. B. ausgewähltes Bundesland, Onboarding-Status. Lokal gespeichert via UserDefaults.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <span class="section-num">03</span>
+            <h2>Externe Datendienste</h2>
+            <p>Wasserblick ruft Daten von folgenden öffentlichen Diensten ab. Dabei wird dein Standort (Breitengrad/Längengrad) als Abfrageparameter übermittelt:</p>
+            <ul>
+                <li><strong>PEGELONLINE / WSV</strong> – Pegelstandsdaten der Bundeswasserstraßen. Datenlizenz Deutschland – Namensnennung 2.0 (dl-de/by-2-0). Betreiber: Wasserstraßen- und Schifffahrtsverwaltung des Bundes. <a href="https://www.pegelonline.wsv.de" target="_blank" rel="noopener">pegelonline.wsv.de</a></li>
+                <li><strong>Bright Sky / DWD</strong> – Wetterdaten des Deutschen Wetterdienstes. CC BY 4.0. Betreiber: Bright Sky (jakobdoerr.de). <a href="https://brightsky.dev" target="_blank" rel="noopener">brightsky.dev</a></li>
+                <li><strong>Apple MapKit</strong> – Kartendarstellung. Datenschutzerklärung von Apple gilt.</li>
+            </ul>
+            <div class="highlight">Es werden keine Daten an Werbenetzwerke, Analysedienste (z. B. Firebase, Google Analytics) oder sonstige Dritte weitergegeben.</div>
+        </div>
+
+        <div class="section">
+            <span class="section-num">04</span>
+            <h2>Lokale Datenspeicherung</h2>
+            <p>Alle von dir erzeugten Daten (Fangbuch, Favoriten, Alarme, Einstellungen) bleiben ausschließlich auf deinem Gerät. Sie werden nicht in eine Cloud hochgeladen und sind nur für dich zugänglich.</p>
+            <p style="margin-top:10px">Die App verwendet SwiftData und UserDefaults für die lokale Persistenz. Fotos werden in der Foto-Mediathek deines Geräts gespeichert.</p>
+        </div>
+
+        <div class="section">
+            <span class="section-num">05</span>
+            <h2>Benachrichtigungen</h2>
+            <p>Wasserblick kann lokale Benachrichtigungen senden, wenn ein Pegel-Alarm ausgelöst wird. Diese Benachrichtigungen werden ausschließlich lokal auf deinem Gerät erzeugt – es werden keine Push-Dienste oder externe Server genutzt.</p>
+            <p style="margin-top:10px">Die Berechtigung für Benachrichtigungen wird beim Einrichten des ersten Alarms abgefragt und kann jederzeit in den iOS-Einstellungen widerrufen werden.</p>
+        </div>
+
+        <div class="section">
+            <span class="section-num">06</span>
+            <h2>Standortberechtigung</h2>
+            <p>Die App fragt beim ersten Start nach der Berechtigung „Standort bei App-Nutzung". Der Standort wird nur aktiv abgerufen, während du die App verwendest, nie im Hintergrund.</p>
+            <p style="margin-top:10px">Du kannst die Berechtigung jederzeit unter <strong>Einstellungen → Wasserblick → Standort</strong> entziehen. Ohne Standort sind Entfernungsangaben und das Sortieren nach Nähe nicht verfügbar, alle anderen Funktionen bleiben voll nutzbar.</p>
+        </div>
+
+        <div class="section">
+            <span class="section-num">07</span>
+            <h2>Keine Analysen, kein Tracking</h2>
+            <p>Wasserblick enthält keinerlei Analyse-SDKs, Tracking-Bibliotheken oder Werbung. Es werden keine anonymisierten Nutzungsdaten erhoben.</p>
+            <div class="highlight">Kein Firebase · Kein Google Analytics · Kein Facebook SDK · Keine Werbung</div>
+        </div>
+
+        <div class="section">
+            <span class="section-num">08</span>
+            <h2>Datenübertragung &amp; Sicherheit</h2>
+            <p>Alle Netzwerkverbindungen zu den oben genannten APIs erfolgen verschlüsselt über HTTPS. Dein Standort wird ausschließlich als numerisches Koordinatenpaar (z. B. <code>lat=52.5&amp;lon=13.4</code>) übertragen – ohne Namen, Gerätekennzeichen oder sonstige Identifikationsmerkmale.</p>
+        </div>
+
+        <div class="section">
+            <span class="section-num">09</span>
+            <h2>Deine Rechte (DSGVO)</h2>
+            <p>Da alle personenbezogenen Daten ausschließlich auf deinem Gerät gespeichert werden, hast du als Geräteinhaber vollständige Kontrolle. Du kannst:</p>
+            <ul>
+                <li><strong>Auskunft</strong> erhalten – alle deine Daten liegen im App-Datenspeicher auf deinem Gerät</li>
+                <li><strong>Löschen</strong> – Einträge im Fangbuch jederzeit in der App löschen; alle Daten durch Deinstallation der App entfernen</li>
+                <li><strong>Berichtigen</strong> – Einträge jederzeit in der App bearbeiten</li>
+                <li><strong>Datenportabilität</strong> – Einträge können via „Teilen" aus der App exportiert werden</li>
+            </ul>
+            <p style="margin-top:10px">Für allgemeine Anfragen wende dich an: <a href="mailto:evro89@hotmail.de">evro89@hotmail.de</a></p>
+        </div>
+
+        <div class="section">
+            <span class="section-num">10</span>
+            <h2>Kinder</h2>
+            <p>Wasserblick richtet sich nicht gezielt an Kinder unter 13 Jahren. Die App erhebt keine personenbezogenen Daten, die über die in dieser Erklärung beschriebene lokale Nutzung hinausgehen.</p>
+        </div>
+
+        <div class="section">
+            <span class="section-num">11</span>
+            <h2>Änderungen dieser Erklärung</h2>
+            <p>Bei wesentlichen Änderungen der Datenschutzpraktiken werden wir diese Seite aktualisieren und das Datum oben anpassen. Wir empfehlen, diese Seite bei App-Updates kurz zu prüfen.</p>
+        </div>
+
+        <div class="section">
+            <span class="section-num">12</span>
+            <h2>Kontakt</h2>
+            <p>Bei Fragen zum Datenschutz oder zur App wende dich an:</p>
+            <div class="highlight">
+                <a href="mailto:evro89@hotmail.de">evro89@hotmail.de</a>
+            </div>
+        </div>
+
+    </div><!-- /data-lang="de" -->
+
+
+    <!-- ══════════════════════════════════════════════════════════════
+         ENGLISH
+    ═══════════════════════════════════════════════════════════════ -->
+    <div data-lang="en">
+
+        <div class="section">
+            <span class="section-num">01</span>
+            <h2>Data Controller</h2>
+            <p>Responsible for data processing under GDPR:</p>
+            <div class="highlight">
+                Evren Agsakal<br>
+                Email: <a href="mailto:evro89@hotmail.de">evro89@hotmail.de</a>
+            </div>
+        </div>
+
+        <div class="section">
+            <span class="section-num">02</span>
+            <h2>What data does the app process?</h2>
+            <p>Wasserblick processes only the following categories of data:</p>
+            <ul>
+                <li><strong>Location data</strong> – only while using the app (foreground), to show nearby water level stations and fishing spots. Coordinates are transmitted as latitude/longitude to public APIs.</li>
+                <li><strong>Catch log entries</strong> – fish species, weight, length, date, optional photo and water body. This data is stored exclusively on your device.</li>
+                <li><strong>Favourites &amp; level alerts</strong> – stations you saved and threshold values. Stored locally only.</li>
+                <li><strong>App settings</strong> – e.g. selected state, onboarding status. Stored locally via UserDefaults.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <span class="section-num">03</span>
+            <h2>External Data Services</h2>
+            <p>Wasserblick fetches data from the following public services. Your location (latitude/longitude) is transmitted as a query parameter:</p>
+            <ul>
+                <li><strong>PEGELONLINE / WSV</strong> – Water level data for German federal waterways. Data Licence Germany – Attribution 2.0 (dl-de/by-2-0). Operated by: Federal Waterways and Shipping Administration. <a href="https://www.pegelonline.wsv.de" target="_blank" rel="noopener">pegelonline.wsv.de</a></li>
+                <li><strong>Bright Sky / DWD</strong> – Weather data from the German Meteorological Service. CC BY 4.0. Operated by: Bright Sky (jakobdoerr.de). <a href="https://brightsky.dev" target="_blank" rel="noopener">brightsky.dev</a></li>
+                <li><strong>Apple MapKit</strong> – Map display. Apple's privacy policy applies.</li>
+            </ul>
+            <div class="highlight">No data is shared with advertising networks, analytics services (e.g. Firebase, Google Analytics) or any other third parties.</div>
+        </div>
+
+        <div class="section">
+            <span class="section-num">04</span>
+            <h2>Local Data Storage</h2>
+            <p>All data you create (catch log, favourites, alerts, settings) stays exclusively on your device. It is not uploaded to any cloud and is accessible only to you.</p>
+            <p style="margin-top:10px">The app uses SwiftData and UserDefaults for local persistence. Photos are stored in your device's photo library.</p>
+        </div>
+
+        <div class="section">
+            <span class="section-num">05</span>
+            <h2>Notifications</h2>
+            <p>Wasserblick can send local notifications when a level alert is triggered. These notifications are generated entirely on your device – no push services or external servers are used.</p>
+            <p style="margin-top:10px">Notification permission is requested when you set up your first alert and can be revoked at any time in iOS Settings.</p>
+        </div>
+
+        <div class="section">
+            <span class="section-num">06</span>
+            <h2>Location Permission</h2>
+            <p>The app requests "Location While Using the App" permission on first launch. Location is only fetched while you are actively using the app, never in the background.</p>
+            <p style="margin-top:10px">You can revoke permission at any time under <strong>Settings → Wasserblick → Location</strong>. Without location, distance information and sorting by proximity are unavailable; all other features remain fully functional.</p>
+        </div>
+
+        <div class="section">
+            <span class="section-num">07</span>
+            <h2>No Analytics, No Tracking</h2>
+            <p>Wasserblick contains no analytics SDKs, tracking libraries, or advertising. No anonymised usage data is collected.</p>
+            <div class="highlight">No Firebase · No Google Analytics · No Facebook SDK · No Ads</div>
+        </div>
+
+        <div class="section">
+            <span class="section-num">08</span>
+            <h2>Data Transmission &amp; Security</h2>
+            <p>All network connections to the APIs above use encrypted HTTPS. Your location is transmitted only as a numeric coordinate pair (e.g. <code>lat=52.5&amp;lon=13.4</code>) – without name, device identifier or any other identifying attributes.</p>
+        </div>
+
+        <div class="section">
+            <span class="section-num">09</span>
+            <h2>Your Rights (GDPR)</h2>
+            <p>Because all personal data is stored exclusively on your device, you as the device owner have complete control. You can:</p>
+            <ul>
+                <li><strong>Access</strong> – all your data is in the app's data store on your device</li>
+                <li><strong>Delete</strong> – delete catch log entries at any time in the app; remove all data by uninstalling the app</li>
+                <li><strong>Rectify</strong> – edit entries at any time in the app</li>
+                <li><strong>Data portability</strong> – entries can be exported from the app via "Share"</li>
+            </ul>
+            <p style="margin-top:10px">For general enquiries, contact: <a href="mailto:evro89@hotmail.de">evro89@hotmail.de</a></p>
+        </div>
+
+        <div class="section">
+            <span class="section-num">10</span>
+            <h2>Children</h2>
+            <p>Wasserblick is not directed at children under 13. The app does not collect personal data beyond the local usage described in this policy.</p>
+        </div>
+
+        <div class="section">
+            <span class="section-num">11</span>
+            <h2>Changes to This Policy</h2>
+            <p>If we make material changes to our privacy practices, we will update this page and adjust the date above. We recommend checking this page briefly when you update the app.</p>
+        </div>
+
+        <div class="section">
+            <span class="section-num">12</span>
+            <h2>Contact</h2>
+            <p>For privacy questions or general enquiries about the app:</p>
+            <div class="highlight">
+                <a href="mailto:evro89@hotmail.de">evro89@hotmail.de</a>
+            </div>
+        </div>
+
+    </div><!-- /data-lang="en" -->
+
+</div><!-- /.container -->
+
+<footer>
+    <p>
+        &copy; 2026 Wasserblick.
+        <span data-lang="de">Alle Rechte vorbehalten.</span>
+        <span data-lang="en">All rights reserved.</span>
+        <span class="sep">·</span>
+        <a href="index.html" data-lang="de">Startseite</a>
+        <a href="index.html" data-lang="en">Home</a>
+    </p>
+</footer>
+
+<script>
+    // Update date
+    const d = new Date();
+    document.getElementById('lastUpdated').textContent =
+        d.toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric' });
+
+    function toggleLang() {
+        document.getElementById('langSwitcher').classList.toggle('open');
+    }
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('#langSwitcher'))
+            document.getElementById('langSwitcher').classList.remove('open');
+    });
+
+    function setLang(key) {
+        document.getElementById('langSwitcher').classList.remove('open');
+        document.getElementById('currentFlag').textContent = key === 'de' ? '🇩🇪' : '🇬🇧';
+        document.getElementById('currentLabel').textContent = key.toUpperCase();
+        document.documentElement.lang = key;
+        document.title = key === 'de'
+            ? 'Wasserblick – Datenschutzerklärung'
+            : 'Wasserblick – Privacy Policy';
+
+        document.body.classList.toggle('lang-en', key === 'en');
+
+        // Update date locale
+        const d = new Date();
+        document.getElementById('lastUpdated').textContent = key === 'de'
+            ? d.toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric' })
+            : d.toLocaleDateString('en-GB',  { year: 'numeric', month: 'long', day: 'numeric' });
+
+        document.getElementById('opt-de').classList.toggle('active', key === 'de');
+        document.getElementById('opt-en').classList.toggle('active', key === 'en');
+
+        localStorage.setItem('wasserblickLang', key);
+    }
+
+    // Apply saved language on load
+    const saved = localStorage.getItem('wasserblickLang') || 'de';
+    if (saved !== 'de') setLang(saved);
+</script>
+
+</body>
+</html>
